@@ -7,8 +7,9 @@ import (
 	"path/filepath"
 	"time"
 
-	"github.com/fsnotify/fsnotify"
 	"securelog/internal/hasher"
+
+	"github.com/fsnotify/fsnotify"
 )
 
 type Baseline map[string]string
@@ -76,7 +77,6 @@ func WatchDirectory(dir string, baseline Baseline, baselinePath string, output s
 			if event.Op&(fsnotify.Write|fsnotify.Create|fsnotify.Remove|fsnotify.Chmod) != 0 {
 
 				path := event.Name
-				action := event.String()
 
 				// If removed
 				if event.Op&fsnotify.Remove != 0 {
